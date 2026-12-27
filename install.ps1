@@ -8,7 +8,8 @@ $ErrorActionPreference = 'Stop'
 $Repo = 'RemLiquit/adbtool-release'
 $Architecture = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
 if ($Architecture -ne 'AMD64') { throw 'The published Windows build requires x64 Windows.' }
-if (-not $Version) { $Version = (Invoke-RestMethod "https://api.github.com/repos/$Repo/releases/latest").tag_name }
+# v0.1.7 is the last release with Windows builds.
+if (-not $Version) { $Version = 'v0.1.7' }
 if ($Version -notmatch '^v\d+\.\d+\.\d+$') { throw 'Expected a stable release version such as v0.1.0.' }
 $Asset = if ($Component -eq 'mcp') { 'adbtool-mcp-x86_64-pc-windows-msvc.zip' } else { 'adbtool-windows-x64-setup.exe' }
 $Work = Join-Path ([IO.Path]::GetTempPath()) ('adbtool-install-' + [guid]::NewGuid())

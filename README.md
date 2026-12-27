@@ -1,6 +1,6 @@
 # adbtool
 
-Android device management for **macOS, Windows and Linux**, with a desktop app and a standalone **MCP server for AI agents**.
+Android device management for **macOS and Linux**, with a desktop app and a standalone **MCP server for AI agents**.
 
 [Download the latest release](https://github.com/RemLiquit/adbtool-release/releases/latest)
 
@@ -14,11 +14,11 @@ curl -fsSL https://raw.githubusercontent.com/RemLiquit/adbtool-release/main/inst
 
 This installs the desktop and its bundled MCP server, selects your architecture and verifies the download. Open **Agent setup** in the app to copy your MCP configuration.
 
-## Latest release: v0.1.6
+## Latest release: v0.1.8
 
-Reconnecting a saved phone no longer switches to another phone on the network, and a successful
-pairing is never retried with the used code: a failed connection offers Retry connection instead.
-Adds the screenshots and recordings history and the Settings to choose their folders.
+Pairing and automatic reconnection now work with devices that never announce their connection port,
+such as some Xiaomi tablets. Mirror and record several phones at once, and use quick actions from the
+macOS menu bar. Windows builds stop at v0.1.7.
 
 ## What it does
 
@@ -26,7 +26,7 @@ Adds the screenshots and recordings history and the Settings to choose their fol
 - Recover wireless connections across changing addresses and ports, with optional automatic reconnection.
 - Mirror the screen, record MP4 video, take screenshots, control physical screen power and inspect logcat.
 - Diagnose adb, mDNS, VPN interfaces and local network reachability.
-- Give agents 20 MCP tools for connection, inspection, Android shell, screenshots, UI hierarchy, media and diagnostics, plus an embedded LLM wiki.
+- Give agents 22 MCP tools for connection, inspection, Android shell, screenshots, UI hierarchy, media and diagnostics, plus an embedded LLM wiki.
 - Check for signed app updates automatically and install them from the app's **Updates** button.
 - Follow the system language in English or Spanish, or choose **System / English / Español** in the top bar. Changes apply immediately and persist across launches. Other system languages use English.
 
@@ -36,7 +36,7 @@ Adds the screenshots and recordings history and the Settings to choose their fol
 | --- | --- | --- |
 | macOS Apple Silicon | `adbtool-macos-arm64.zip` | `adbtool-mcp-aarch64-apple-darwin.zip` |
 | macOS Intel | `adbtool-macos-x64.zip` | `adbtool-mcp-x86_64-apple-darwin.zip` |
-| Windows x64 | `adbtool-windows-x64-setup.exe` | `adbtool-mcp-x86_64-pc-windows-msvc.zip` |
+| Windows x64 | [v0.1.7 only](https://github.com/RemLiquit/adbtool-release/releases/tag/v0.1.7) | v0.1.7 only |
 | Linux x64 | `adbtool-linux-x64.AppImage` or `adbtool-linux-x64.deb` | `adbtool-mcp-x86_64-unknown-linux-gnu.zip` |
 
 macOS: extract the ZIP and move `adbtool.app` into Applications. Windows: run the installer. Linux: make the AppImage executable and run it, or install the Debian package with `sudo apt install ./adbtool-linux-x64.deb`. Linux desktop packages need WebKit2GTK 4.1; AppImage execution may also require your distribution's FUSE compatibility package. MCP excludes the desktop/webview dependencies.
@@ -55,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/RemLiquit/adbtool-release/main/inst
 
 The script selects the exact OS/architecture asset and verifies its SHA-256 checksum. The macOS desktop always installs in `/Applications/adbtool.app`, using `sudo` if that directory needs administrator access. Reinstalling replaces the same application; a failed copy restores the previous version. Linux defaults to `~/.local/share/adbtool/adbtool.AppImage`. MCP defaults to `~/.local/bin/adbtool-mcp`. `ADBTOOL_VERSION=v0.1.0` pins a release; `ADBTOOL_INSTALL_DIR` overrides the Linux desktop directory and `ADBTOOL_BIN` the launcher/MCP directory. No compiler or source access is needed.
 
-On Windows, in PowerShell:
+On Windows, in PowerShell (installs v0.1.7, the last release with Windows builds):
 
 ```powershell
 Invoke-WebRequest https://raw.githubusercontent.com/RemLiquit/adbtool-release/main/install.ps1 -OutFile install-adbtool.ps1
@@ -74,7 +74,7 @@ Install **Android SDK Platform-Tools (`adb`)**. Install **scrcpy 3.x with its ma
 
 The desktop checks after startup and every six hours. **Updates** also checks manually; when a newer release exists, the button shows its version. **Install and restart** downloads it, verifies its signature, finalizes active recordings, stops mirrors and logcat, and restarts the app. Failed downloads leave active media running. Settings and adb pairing credentials are preserved.
 
-Updates support macOS, Windows installers and Linux AppImage installations. Debian installations use new `.deb` packages. The standalone MCP executable is upgraded by rerunning the installer and restarting its client session; it does not replace itself during an agent operation.
+Updates support macOS and Linux AppImage installations. Windows installations stay on v0.1.7. Debian installations use new `.deb` packages. The standalone MCP executable is upgraded by rerunning the installer and restarting its client session; it does not replace itself during an agent operation.
 
 ## MCP setup
 
@@ -100,4 +100,4 @@ On Windows, use a path such as `C:\\Users\\you\\AppData\\Local\\adbtool\\bin\\ad
 
 ## Verification and limitations
 
-Releases are built and tested on native macOS ARM64/Intel, Linux x64 and Windows x64 runners. Tests use fake Android tools; phone/ROM-specific behavior still needs device testing. The desktop translates its own interface and messages; device names, raw tool output and Android logs remain verbatim. MCP protocol prose and documentation are English. Downloads include `SHA256SUMS`, signed updater assets and `latest.json`. The GitHub-generated source archives contain only this distribution repository.
+Releases are built for macOS ARM64/Intel and Linux x64. Tests use fake Android tools; phone/ROM-specific behavior still needs device testing. The desktop translates its own interface and messages; device names, raw tool output and Android logs remain verbatim. MCP protocol prose and documentation are English. Downloads include `SHA256SUMS`, signed updater assets and `latest.json`. The GitHub-generated source archives contain only this distribution repository.

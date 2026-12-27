@@ -45,6 +45,7 @@ For a new wireless link, open Android's pairing-code dialog and call `pair_devic
 pairing endpoint and six-digit code. Pairing alone does not connect. Use `discover_devices`
 to find the connect service, then `connect_device` with its different connect port. The result
 returns the actual adb transport, which may be an mDNS alias instead of the requested address.
+If `discover_devices` finds no connect service, call `reconnect_device` with the device's last IP and port and, when known, its hardware serial.
 
 For a saved device whose address changed, call `reconnect_device` with the last IP, port and,
 when known, hardware serial and per-SSID WiFi MAC. It reuses the desktop's mDNS, MAC/ARP and port
@@ -117,13 +118,14 @@ logcat scans at most 32 MiB of the device log (`scan_truncated` reports a cut). 
 The server shares adb's host daemon and pairing keys with the GUI and other adb clients. It has
 its own mirror, recording and cancellation state; it does not read GUI localStorage, saved names,
 selection or auto-reconnect targets. It does not start background supervision. Pause GUI Auto
-before disconnecting a phone the GUI is supervising. Stop/disconnect affects media owned by this
-MCP session, including any other device this session was recording or mirroring.
+before disconnecting a phone the GUI is supervising. Each MCP session can run one mirror and one
+recording per device. `mirror_stop` and `record_stop` require `target` and act only on that device.
+`disconnect_device` stops only that device's mirror and recording.
 
 A mirror start or recording start reports process spawn, not a verified video stream. Consult
-`media_status` for later process errors. Set `ADBTOOL_RECORDINGS_DIR` in the client environment to choose a recording directory.
+`media_status` (lists `mirror.sessions[]` and `recording[]`) for later process errors. Set `ADBTOOL_RECORDINGS_DIR` in the client environment to choose a recording directory.
 By default recordings use the backend's Downloads/adbtool-recordings
-directory, with the working directory as fallback. `record_stop` returns the path without opening
+directory, with the working directory as fallback. `record_stop` returns a tool error when nothing is recording for that `target` in the session, and otherwise returns the path without opening
 a file manager; inspect events for incomplete-file warnings. Normal stdio closure, Unix SIGINT/SIGTERM and Windows Ctrl+C/Ctrl+Break stop session-owned media. SIGKILL or a device crash can still leave incomplete video.
 
 Install adb on PATH. scrcpy is needed only for media; direct panel control requires scrcpy 3.x
